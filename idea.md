@@ -1,0 +1,6 @@
+Problem: eBay resellers lose sales when fixed-price listings expire and they forget to relist them in time. Realistic example: Dylan lists a vintage Levi's denim jacket as a 30-day eBay listing that expires on Dec 5; he tracks expiry from memory and doesn't relist until Dec 12, so the item sits invisible to watchers for a week and a buyer who had it saved goes elsewhere.
+Who: Small eBay resellers (vintage clothing, books, collectibles sellers) managing dozens of active listings who need to know which listings expired and when to relist each one.
+Today: They relist from memory or paper/phone calendars, which hurts because expired listings stay unseen, sales are lost, and there is no record of how many times an item has been relisted or when it is due again.
+Alternatives: (1) eBay's "Relist" button on My eBay relists one item at a time, manually, with no scheduling and no next-relist-date tracking; (2) a spreadsheet or Google Calendar requires manual date entry, sends no reminders, and cannot export a per-listing relist history.
+Why this wins: A local-first Python CLI stores each listing's title, item ID, expiry date, and relist attempts in JSON, computes the next relist date automatically, and exports a CSV of due relists — with no API keys, no accounts, and no network calls.
+VERDICT: BUILD
