@@ -29,6 +29,18 @@ def compute_next_relist_date(expires, relist_after_days):
     return expires + timedelta(days=relist_after_days)
 
 
+def status_text(next_relist_date, today=None):
+    """Return a human-readable relist status string for a listing."""
+    if today is None:
+        today = date.today()
+    delta = (next_relist_date - today).days
+    if delta == 0:
+        return "due today"
+    if delta < 0:
+        return f"{-delta} days overdue"
+    return f"{delta} days"
+
+
 def is_due(next_relist_date, today=None):
     """True when a listing is due (or overdue) for relist on `today`."""
     if today is None:
@@ -86,8 +98,12 @@ def cmd_add(args):
     if existing is not None:
         print(f"error: listing {args.item_id} already exists", file=sys.stderr)
         return 1
-    entry = new_listing(args.title, args.item_id, args.expires, args.notes,
-                        args.relist_after_days, args.listing_days)
+    try:
+        entry = new_listing(args.title, args.item_id, args.expires, args.notes,
+                            args.relist_after_days, args.listing_days)
+    except ValueError:
+        print(f"error: invalid expiry date '{args.expires}' (use YYYY-MM-DD)", file=sys.stderr)
+        return 1
     entries.append(entry)
     save_entries(args.data, entries)
     print(f"added {args.item_id}: due {entry['next_relist_date']}")
@@ -105,8 +121,7 @@ def cmd_list(args):
         due = parse_date(entry["next_relist_date"])
         print(f"{entry['item_id']:<14} {entry['title'][:38]:<38} "
               f"{entry['expires']:<11} {entry['next_relist_date']:<12} "
-              f"{entry['relist_attempts']:<9} {entry['status']} "
-              f"({'overdue' if is_due(due, today) else str(days_until(due, today)) + ' days'})")
+              f"{entry['relist_attempts']:<9} {entry['status']} ({status_text(due, today)})")
     return 0
 
 

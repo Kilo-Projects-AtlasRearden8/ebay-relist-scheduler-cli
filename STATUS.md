@@ -5,7 +5,7 @@
 A local-first Python CLI (`relist.py`) for eBay resellers to track expired listings and their relist schedule. Features:
 
 - **Add listings** with title, item ID, expiry date, notes, and configurable relist interval
-- **List all tracked listings** showing next relist date and overdue status
+- **List all tracked listings** showing next relist date and days-until-due / overdue status
 - **Show due listings** — only items due/overdue for relist today
 - **Mark relisted** — increments attempt counter, sets new 30-day expiry, recomputes next relist date
 - **Remove listings** from tracking
@@ -16,6 +16,8 @@ Tests in `tests/test_dates.py` cover:
 - `compute_next_relist_date` with default and custom intervals
 - `is_due` on due date, overdue, and before due date
 - `days_until` positive, zero, and negative (overdue)
+- `status_text` for due today, overdue, and future dates
+- `new_listing` with defaults and custom intervals
 
 ## How to run
 
@@ -35,12 +37,13 @@ python3 -m unittest discover -s tests -v
 
 ## Verification results
 
-- **All 8 unit tests pass** (date logic)
+- **All 13 unit tests pass** (date logic, status text, new_listing)
 - **CLI help** displays correctly
 - **Add, list, due, relist, remove, export** all work end-to-end
 - **CSV export** produces valid CSV with all expected columns
 - **JSON storage** persists correctly across commands
-- **README.md** has Usage section with copy-paste commands
+- **Bad date input** shows a clean error message instead of a crash
+- **README.md** has Usage section with copy-paste commands using `python3`
 - **LICENSE** contains exact copyright line: `Copyright (c) 2026 Asdale Dynamics, LLC`
 - **README** credits Asdale Dynamics, LLC
 
